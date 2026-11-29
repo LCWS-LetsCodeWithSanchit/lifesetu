@@ -3,776 +3,373 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LifeSetu | First Response, Together</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>LifeSetu — Connected Community & Safety Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<style> :root {
-  --bg-page: #f3f5f1;
-  --bg-card: #ffffff;
-  --bg-input: #fcfdfb;
-  --text-primary: #141a18;
-  --text-secondary: #58625e;
-  --text-muted: #7c8581;
-  --brand: #0e4438;
-  --brand-hover: #0a342b;
-  --brand-soft: rgba(14, 68, 56, 0.08);
-  --border-subtle: #e2e5df;
-  --border-input: #d2d7d0;
-  --border-focus: #141a18;
-  --danger-bg: #fef2f2;
-  --danger-border: #fecaca;
-  --danger-text: #991b1b;
-  --success-bg: #ecfdf5;
-  --success-border: #a7f3d0;
-  --success-text: #065f46;
-  --shadow-card: 0 18px 45px -24px rgba(15, 30, 25, 0.16),
-                 0 2px 10px -2px rgba(15, 30, 25, 0.05);
-}
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0284c7;
+      --medical-accent: #e11d48;
+      --medical-bg: #fff1f2;
+      --resident-accent: #0284c7;
+      --resident-bg: #f0f9ff;
+      --security-accent: #d97706;
+      --security-bg: #fffbeb;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 20px 30px -10px rgba(15, 23, 42, 0.12);
+    }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-.hidden {
-  display: none !important;
-}
+    /* Navigation Bar */
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
 
-/* Page wrapper */
-.auth-shell {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background:
-    radial-gradient(circle at 15% 18%, rgba(14, 68, 56, 0.06), transparent 48%),
-    radial-gradient(circle at 88% 82%, rgba(14, 68, 56, 0.045), transparent 45%),
-    var(--bg-page);
-}
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-/* Top header */
-.topbar {
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 24px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: inherit;
-}
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
 
-.brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background-color: var(--brand);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: -0.02em;
-  flex-shrink: 0;
-}
+    .brand span {
+      color: var(--primary);
+    }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-}
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
 
-.brand-name {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.925rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
 
-.brand-tagline {
-  margin-top: 3px;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
 
-.connection-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
-  color: var(--text-muted);
-  background: transparent;
-  border: 0;
-  padding: 4px 8px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 4.5rem 1.5rem 3rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
 
-.connection-status:hover {
-  color: var(--text-primary);
-  background: rgba(20, 26, 24, 0.05);
-}
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
 
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #9aa39f;
-}
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1.1rem;
+    }
 
-.connection-status.is-online .status-dot {
-  background-color: #16a34a;
-}
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
 
-/* Main two-column layout */
-.auth-main {
-  flex: 1;
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 24px 32px 64px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 400px);
-  align-items: center;
-  gap: 64px;
-}
+    /* Dashboard Portal Grid */
+    .portals-section {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 5rem;
+      flex: 1;
+    }
 
-/* Left editorial hero */
-.hero-eyebrow {
-  margin: 0 0 18px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.75rem;
+    }
 
-.hero-title {
-  margin: 0;
-  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  color: var(--text-primary);
-}
+    .portal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
 
-.hero-title-accent {
-  display: block;
-  color: var(--brand);
-}
+    .portal-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
 
-.hero-copy {
-  margin: 22px 0 0;
-  max-width: 470px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
+    .portal-card.medical:hover { border-color: #fda4af; }
+    .portal-card.resident:hover { border-color: #7dd3fc; }
+    .portal-card.security:hover { border-color: #fcd34d; }
 
-.hero-steps {
-  margin: 36px 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 28px;
-}
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.35rem;
+    }
 
-.hero-step {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
+    .medical .card-icon { background: var(--medical-bg); color: var(--medical-accent); }
+    .resident .card-icon { background: var(--resident-bg); color: var(--resident-accent); }
+    .security .card-icon { background: var(--security-bg); color: var(--security-accent); }
 
-.hero-step-num {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
+    .portal-card h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
 
-/* Role Desks Portal */
-.desks-nav {
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.desks-nav-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-.desks-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.desk-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--text-primary);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  transition: all 0.15s ease;
-}
-.desk-chip:hover {
-  border-color: var(--brand);
-  background: #ffffff;
-  transform: translateY(-1px);
-}
-.desk-chip .chip-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-}
-.desk-chip.resident .chip-dot { background: #dc2626; }
-.desk-chip.medical .chip-dot { background: #0284c7; }
-.desk-chip.guard .chip-dot { background: #d97706; }
+    .portal-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.35rem;
+    }
 
-/* Right auth card */
-.auth-card {
-  width: 100%;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  box-shadow: var(--shadow-card);
-  padding: 24px 28px 26px;
-}
+    .feature-list {
+      list-style: none;
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
 
-.auth-tabs {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  border-bottom: 1px solid var(--border-subtle);
-  margin-bottom: 22px;
-}
+    .feature-list li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-.auth-tab {
-  position: relative;
-  background: transparent;
-  border: 0;
-  padding: 0 0 12px;
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: color 0.15s ease;
-}
+    .feature-list li::before {
+      content: "✓";
+      font-weight: 700;
+    }
 
-.auth-tab:hover {
-  color: var(--text-primary);
-}
+    .medical .feature-list li::before { color: var(--medical-accent); }
+    .resident .feature-list li::before { color: var(--resident-accent); }
+    .security .feature-list li::before { color: var(--security-accent); }
 
-.auth-tab.is-active {
-  color: var(--text-primary);
-}
+    .portal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: #ffffff;
+      transition: opacity 0.2s, transform 0.15s;
+    }
 
-.auth-tab.is-active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background-color: var(--brand);
-  border-radius: 2px;
-}
+    .portal-btn:hover {
+      opacity: 0.92;
+    }
 
-.auth-msg {
-  margin-bottom: 16px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 12.5px;
-  font-weight: 500;
-  border: 1px solid transparent;
-}
+    .portal-btn:active {
+      transform: scale(0.99);
+    }
 
-.auth-msg.is-error {
-  background: var(--danger-bg);
-  border-color: var(--danger-border);
-  color: var(--danger-text);
-}
+    .medical .portal-btn { background-color: var(--medical-accent); }
+    .resident .portal-btn { background-color: var(--resident-accent); }
+    .security .portal-btn { background-color: var(--security-accent); }
 
-.auth-msg.is-success {
-  background: var(--success-bg);
-  border-color: var(--success-border);
-  color: var(--success-text);
-}
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
 
-.card-heading {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-.card-subtext {
-  margin: 4px 0 20px;
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.field label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.input-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.field input, .field select {
-  width: 100%;
-  height: 42px;
-  padding: 0 13px;
-  border-radius: 9px;
-  border: 1px solid var(--border-input);
-  background: var(--bg-input);
-  font-family: inherit;
-  font-size: 13.5px;
-  color: var(--text-primary);
-  outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-}
-
-.field input::placeholder {
-  color: #9aa39f;
-}
-
-.field input:focus, .field select:focus {
-  background: #ffffff;
-  border-color: var(--border-focus);
-  box-shadow: 0 0 0 3px rgba(14, 68, 56, 0.08);
-}
-
-.field input.has-toggle {
-  padding-right: 40px;
-}
-
-.toggle-password {
-  position: absolute;
-  right: 6px;
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  background: transparent;
-  color: var(--text-muted);
-  border-radius: 6px;
-  cursor: pointer;
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.toggle-password:hover {
-  color: var(--text-primary);
-  background: rgba(20, 26, 24, 0.05);
-}
-
-.btn-primary {
-  margin-top: 4px;
-  width: 100%;
-  height: 43px;
-  border: 0;
-  border-radius: 9px;
-  background-color: var(--brand);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.08s ease;
-}
-
-.btn-primary:hover {
-  background-color: var(--brand-hover);
-}
-
-.btn-primary:active {
-  transform: scale(0.99);
-}
-
-.btn-primary:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-.demo-note {
-  margin: 14px 0 0;
-  font-size: 11px;
-  line-height: 1.45;
-  color: var(--text-muted);
-}
-
-.demo-note strong {
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
-/* Responsive adjustments */
-@media (max-width: 900px) {
-  .topbar {
-    padding: 20px;
-  }
-
-  .auth-main {
-    grid-template-columns: 1fr;
-    gap: 36px;
-    padding: 12px 20px 48px;
-  }
-
-  .auth-card {
-    max-width: 440px;
-  }
-}
-</style>
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 3rem; }
+    }
+  </style>
 </head>
 <body>
-  <div id="authGate" class="auth-shell">
-    <!-- Top bar -->
-    <header class="topbar">
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-container">
       <a href="index.html" class="brand">
-        <div class="brand-mark" aria-hidden="true">L</div>
-        <div class="brand-text">
-          <span class="brand-name">LifeSetu</span>
-          <span class="brand-tagline">First Response, Together</span>
-        </div>
+        <div class="brand-icon">LS</div>
+        Life<span>Setu</span>
       </a>
+      <nav class="nav-links">
+        <a href="medical.html">Medical</a>
+        <a href="register.html">Residents</a>
+        <a href="guards.html">Security Guards</a>
+      </nav>
+    </div>
+  </header>
 
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;padding:4px 10px;border-radius:999px;">
-          🔒 Privacy Protected
-        </span>
-        <button type="button" id="refreshConnBtn" class="connection-status" title="Refresh connection">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="connLabel">Grid Online</span>
-        </button>
-      </div>
-    </header>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="badge">Unified Community &amp; Emergency Bridge</div>
+    <h1>Care, Living, and Security in One Connected Platform</h1>
+    <p>
+      LifeSetu bridges residents, emergency medical teams, and gate security for faster response times and seamless community management. Select your portal below to continue.
+    </p>
+  </section>
 
-    <!-- Main split content -->
-    <main class="auth-main">
-      <!-- Left: Hero copy -->
-      <section aria-label="About LifeSetu">
-        <p class="hero-eyebrow">A Hyperlocal First-Response Grid</p>
-        <h1 class="hero-title">
-          When every second matters,
-          <span class="hero-title-accent">your community moves.</span>
-        </h1>
-        <p class="hero-copy">
-          One clear alert. Nearby people who can help. A coordinated handover until professional help takes over.
-        </p>
+  <!-- 3 Dashboard Cards -->
+  <main class="portals-section">
+    <div class="portal-grid">
 
-        <ol class="hero-steps">
-          <li class="hero-step">
-            <span class="hero-step-num">01</span>
-            <span>Alert</span>
-          </li>
-          <li class="hero-step">
-            <span class="hero-step-num">02</span>
-            <span>Respond</span>
-          </li>
-          <li class="hero-step">
-            <span class="hero-step-num">03</span>
-            <span>Handover</span>
-          </li>
-        </ol>
-
-        <!-- Direct links to all 3 desks -->
-        <div class="desks-nav">
-          <span class="desks-nav-label">Choose your response desk</span>
-          <div class="desks-links">
-            <a href="resident.html" class="desk-chip resident">
-              <span class="chip-dot"></span>
-              <span>Resident Desk (SOS)</span>
-            </a>
-            <a href="medical.html" class="desk-chip medical">
-              <span class="chip-dot"></span>
-              <span>Medical Help Desk</span>
-            </a>
-            <a href="guard.html" class="desk-chip guard">
-              <span class="chip-dot"></span>
-              <span>Guard &amp; Gate Desk</span>
-            </a>
+      <!-- 1. Medical Dashboard Card -->
+      <article class="portal-card medical">
+        <div>
+          <div class="card-icon" aria-hidden="true">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
           </div>
+          <h2>Medical Dashboard</h2>
+          <p>Real-time SOS dispatch, resident health profiles, and rapid ambulance coordination.</p>
+          <ul class="feature-list">
+            <li>Live emergency SOS alerts &amp; location</li>
+            <li>Critical blood group &amp; allergy records</li>
+            <li>Doctor &amp; clinic appointment queue</li>
+          </ul>
+        </div>
+        <a href="medical.html" class="portal-btn">
+          Open Medical Portal &rarr;
+        </a>
+      </article>
 
-          <!-- Privacy Note -->
-          <div style="margin-top:20px;padding:12px 14px;background:rgba(255,255,255,0.75);border:1px solid var(--border-subtle);border-radius:12px;display:flex;align-items:center;gap:12px;">
-            <div style="width:34px;height:34px;border-radius:8px;background:var(--success-bg);border:1px solid var(--success-border);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🔒</div>
-            <div>
-              <div style="font-size:12px;font-weight:700;color:var(--text-primary);">Privacy Protected</div>
-              <p style="margin:2px 0 0;font-size:11.5px;color:var(--text-secondary);line-height:1.4;">
-                Health details are only shown to doctors • Guards only see tower and flat • Live location stops automatically when safe.
-              </p>
-            </div>
+      <!-- 2. Residents Dashboard Card -->
+      <article class="portal-card resident">
+        <div>
+          <div class="card-icon" aria-hidden="true">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+            </svg>
           </div>
+          <h2>Residents Dashboard</h2>
+          <p>Register your household, manage visitor approvals, and trigger one-tap medical alerts.</p>
+          <ul class="feature-list">
+            <li>Resident registration &amp; family health vault</li>
+            <li>One-tap medical &amp; security SOS</li>
+            <li>Pre-approve guests &amp; delivery passes</li>
+          </ul>
         </div>
-      </section>
+        <a href="register.html" class="portal-btn">
+          Open Resident Portal &rarr;
+        </a>
+      </article>
 
-      <!-- Right: Auth Card -->
-      <section class="auth-card" aria-label="Account access">
-        <div class="auth-tabs" role="tablist">
-          <button type="button" id="goSignin" class="auth-tab is-active" role="tab" aria-selected="true">
-            Sign in
-          </button>
-          <button type="button" id="goSignup" class="auth-tab" role="tab" aria-selected="false">
-            Create account
-          </button>
+      <!-- 3. Security Guards Dashboard Card -->
+      <article class="portal-card security">
+        <div>
+          <div class="card-icon" aria-hidden="true">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 9-7 10-3.5-1-7-5-7-10V7l7-4z" />
+            </svg>
+          </div>
+          <h2>Security Guards Dashboard</h2>
+          <p>Streamline gate entry logs, verify visitor QR codes, and clear emergency corridors.</p>
+          <ul class="feature-list">
+            <li>Instant QR &amp; pass verification</li>
+            <li>Emergency ambulance gate priority</li>
+            <li>Shift logs &amp; patrol checkpoints</li>
+          </ul>
         </div>
+        <a href="guards.html" class="portal-btn">
+          Open Security Portal &rarr;
+        </a>
+      </article>
 
-        <div id="authMsg" class="auth-msg hidden" role="alert"></div>
+    </div>
+  </main>
 
-        <!-- Sign in form -->
-        <div id="signinBox">
-          <h2 class="card-heading">Welcome back</h2>
-          <p class="card-subtext">Sign in to your society response desk.</p>
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 LifeSetu. Connecting health, homes, and safety.
+  </footer>
 
-          <form id="signinForm" class="auth-form">
-            <div class="field">
-              <label for="signinEmail">Email</label>
-              <input
-                type="email"
-                id="signinEmail"
-                autocomplete="email"
-                required
-                placeholder="resident@lifesetu.demo"
-              />
-            </div>
-
-            <div class="field">
-              <label for="signinPassword">Password</label>
-              <div class="input-wrap">
-                <input
-                  type="password"
-                  id="signinPassword"
-                  class="has-toggle"
-                  autocomplete="current-password"
-                  required
-                  placeholder="••••••••••••"
-                />
-                <button
-                  type="button"
-                  class="toggle-password"
-                  data-toggle-password="signinPassword"
-                  aria-label="Show password"
-                >
-                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="roleTarget">Target Desk</label>
-              <select id="roleTarget">
-                <option value="resident.html">Resident Desk (SOS)</option>
-                <option value="medical.html">Medical Help Desk</option>
-                <option value="guard.html">Guard &amp; Gate Desk</option>
-              </select>
-            </div>
-
-            <button type="submit" id="signinBtn" class="btn-primary">Sign in to Desk</button>
-          </form>
-
-          <p class="demo-note">
-            Demo: resident, guard or responder account. Password: <strong>LifeSetu@123</strong>
-          </p>
-        </div>
-
-        <!-- Create account form -->
-        <div id="signupBox" class="hidden">
-          <h2 class="card-heading">Create account</h2>
-          <p class="card-subtext">Register to join your society response desk.</p>
-
-          <form id="signupForm" class="auth-form">
-            <div class="field">
-              <label for="signupName">Full name</label>
-              <input
-                type="text"
-                id="signupName"
-                autocomplete="name"
-                required
-                placeholder="Your full name"
-              />
-            </div>
-
-            <div class="field">
-              <label for="signupEmail">Email</label>
-              <input
-                type="email"
-                id="signupEmail"
-                autocomplete="email"
-                required
-                placeholder="you@society.in"
-              />
-            </div>
-
-            <div class="field">
-              <label for="signupPassword">Password</label>
-              <div class="input-wrap">
-                <input
-                  type="password"
-                  id="signupPassword"
-                  class="has-toggle"
-                  autocomplete="new-password"
-                  required
-                  minlength="6"
-                  placeholder="At least 6 characters"
-                />
-                <button
-                  type="button"
-                  class="toggle-password"
-                  data-toggle-password="signupPassword"
-                  aria-label="Show password"
-                >
-                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="regRoleTarget">Target Desk</label>
-              <select id="regRoleTarget">
-                <option value="resident.html">Resident Desk (SOS)</option>
-                <option value="medical.html">Medical Help Desk</option>
-                <option value="guard.html">Guard &amp; Gate Desk</option>
-              </select>
-            </div>
-
-            <button type="submit" id="signupBtn" class="btn-primary">Continue to setup</button>
-          </form>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const goSignin = document.getElementById('goSignin');
-    const goSignup = document.getElementById('goSignup');
-    const signinBox = document.getElementById('signinBox');
-    const signupBox = document.getElementById('signupBox');
-    const authMsg = document.getElementById('authMsg');
-
-    function showAuthMsg(msg, ok = false) {
-      authMsg.textContent = msg;
-      authMsg.className = ok ? 'auth-msg is-success' : 'auth-msg is-error';
-    }
-
-    function switchTab(mode) {
-      const isSignin = mode === 'signin';
-      signinBox.classList.toggle('hidden', !isSignin);
-      signupBox.classList.toggle('hidden', isSignin);
-      goSignin.classList.toggle('is-active', isSignin);
-      goSignup.classList.toggle('is-active', !isSignin);
-      goSignin.setAttribute('aria-selected', String(isSignin));
-      goSignup.setAttribute('aria-selected', String(!isSignin));
-      authMsg.classList.add('hidden');
-    }
-
-    goSignin.addEventListener('click', () => switchTab('signin'));
-    goSignup.addEventListener('click', () => switchTab('signup'));
-
-    document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const input = document.getElementById(btn.dataset.togglePassword);
-        if (!input) return;
-        const hidden = input.type === 'password';
-        input.type = hidden ? 'text' : 'password';
-        btn.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
-      });
-    });
-
-    document.getElementById('signinForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const target = document.getElementById('roleTarget').value;
-      window.location.href = target;
-    });
-
-    document.getElementById('signupForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const target = document.getElementById('regRoleTarget').value;
-      window.location.href = target;
-    });
-
-    function updateConnStatus() {
-      const btn = document.getElementById('refreshConnBtn');
-      const label = document.getElementById('connLabel');
-      if (!btn || !label) return;
-      if (navigator.onLine) {
-        btn.classList.add('is-online');
-        label.textContent = 'Grid Online';
-      } else {
-        btn.classList.remove('is-online');
-        label.textContent = 'Reconnecting / refresh';
-      }
-    }
-    window.addEventListener('online', updateConnStatus);
-    window.addEventListener('offline', updateConnStatus);
-    updateConnStatus();
-
-    document.getElementById('refreshConnBtn').addEventListener('click', () => {
-      window.location.reload();
-    });
-  </script>
 </body>
 </html>

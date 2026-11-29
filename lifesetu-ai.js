@@ -8,7 +8,7 @@
 export function mountAIAssistant(gridClient, roleKey = 'resident') {
 
   /* ───── State ───── */
-  let apiKey      = localStorage.getItem('lifesetu_gemini_api_key') || 'AQ.Ab8RN6I7WZwK_JVngXGICImZIJyVPqWeV2AXsznycA0Kk_Gpbw';
+  let apiKey      = localStorage.getItem('lifesetu_gemini_api_key') || 'AQ.Ab8RN6ISZcxIzKDDj8GW3kcc5oblwS-3UHXipjruiIWPBgFDxA';
   let chatHistory = [];
   try {
     const saved = localStorage.getItem('lifesetu_ai_chat_history');

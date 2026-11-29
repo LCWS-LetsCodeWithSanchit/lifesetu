@@ -1,4 +1,3 @@
-
 // ============================================================
 // lifesetu-ai.js  —  Gemini AI Emergency Assistant for LifeSetu
 // Voice & Text Emergency Assistance with Google Gemini AI
@@ -9,8 +8,7 @@
 export function mountAIAssistant(gridClient, roleKey = 'resident') {
 
   /* ───── State ───── */
-  let apiKey      = localStorage.getItem('lifesetu_gemini_api_key') || '';
-  let modelId     = localStorage.getItem('lifesetu_gemini_model') || 'gemini-3.8-flash';
+  let apiKey      = localStorage.getItem('lifesetu_gemini_api_key') || 'AQ.Ab8RN6I7WZwK_JVngXGICImZIJyVPqWeV2AXsznycA0Kk_Gpbw';
   let chatHistory = [];
   try {
     const saved = localStorage.getItem('lifesetu_ai_chat_history');
@@ -145,6 +143,11 @@ export function mountAIAssistant(gridClient, roleKey = 'resident') {
 @keyframes ai-fab-pulse {
   0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220,38,38,0.5); }
   50% { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(220,38,38,0); }
+}
+.ai-fab-badge {
+  position: absolute; top: -3px; right: -3px; width: 16px; height: 16px;
+  border-radius: 50%; background: #16a34a; border: 2px solid #fff;
+  display: grid; place-items: center; font-size: 9px; font-weight: 800; color: #fff;
 }
 
 /* ---- AI Panel Window ---- */
@@ -292,13 +295,13 @@ export function mountAIAssistant(gridClient, roleKey = 'resident') {
 /* Settings Overlay */
 .ai-settings {
   position: absolute; inset: 0; background: #fff; z-index: 2;
-  display: flex; flex-direction: column; padding: 22px; gap: 14px; overflow-y: auto;
+  display: flex; flex-direction: column; padding: 22px; gap: 16px; overflow-y: auto;
 }
 .ai-settings.is-hidden { display: none; }
 .ai-settings h3 { margin: 0; font-size: 17px; font-weight: 700; color: #141a18; }
 .ai-settings label { font-size: 12px; font-weight: 600; color: #58625e; display: flex; flex-direction: column; gap: 6px; }
 .ai-settings input[type="text"], .ai-settings input[type="password"], .ai-settings select {
-  height: 40px; padding: 0 12px; border: 1px solid #d2d7d0; border-radius: 9px;
+  height: 42px; padding: 0 12px; border: 1px solid #d2d7d0; border-radius: 9px;
   font-family: inherit; font-size: 13.5px; color: #141a18; background: #fcfdfb; outline: none;
 }
 .ai-settings input:focus, .ai-settings select:focus { border-color: #141a18; box-shadow: 0 0 0 3px rgba(14,68,56,.08); }
@@ -323,6 +326,7 @@ export function mountAIAssistant(gridClient, roleKey = 'resident') {
   }
 
   /* ───── Build DOM ───── */
+  // Floating Action Button
   const fab = document.createElement('button');
   fab.className = 'ai-fab';
   fab.title = 'LifeSetu Emergency AI Assistant (Gemini)';
@@ -330,6 +334,7 @@ export function mountAIAssistant(gridClient, roleKey = 'resident') {
   fab.setAttribute('aria-label', 'Open Gemini AI Assistant');
   document.body.appendChild(fab);
 
+  // Panel
   const panel = document.createElement('div');
   panel.className = 'ai-panel is-hidden';
   panel.innerHTML = `
@@ -339,13 +344,13 @@ export function mountAIAssistant(gridClient, roleKey = 'resident') {
         <div>
           <div class="ai-hdr-title">
             <span>LifeSetu AI</span>
-            <span class="ai-hdr-model-pill" id="aiModelBadge">${modelId}</span>
+            <span class="ai-hdr-model-pill">Gemini 2.0</span>
           </div>
           <div class="ai-hdr-sub">${ROLE_LABELS[roleKey] || 'AI Assistant'}</div>
         </div>
       </div>
       <div class="ai-hdr-actions">
-        <button class="ai-hdr-btn" data-action="print-pdf" title="Generate & Print Incident Log">📄</button>
+        <button class="ai-hdr-btn" data-action="print-pdf" title="Generate & Print Incident PDF">📄</button>
         <button class="ai-hdr-btn" data-action="autospeak" title="Toggle Auto-Speak">🔊</button>
         <button class="ai-hdr-btn" data-action="settings" title="Settings / API Key">⚙️</button>
         <button class="ai-hdr-btn" data-action="close" title="Close">✕</button>
@@ -379,18 +384,9 @@ export function mountAIAssistant(gridClient, roleKey = 'resident') {
 
       <label>
         Google Gemini API Key
-        <input type="password" id="aiApiKeyInput" placeholder="Enter your Gemini API key..." />
+        <input type="password" id="aiApiKeyInput" placeholder="AIzaSy..." />
       </label>
-      <p class="ai-key-hint">Get your API key from <strong>Google AI Studio</strong> at <a href="https://aistudio.google.com" target="_blank" rel="noopener" style="color:#0e4438;font-weight:700;">aistudio.google.com</a>.<br>Stored locally in your browser's local storage.</p>
-
-      <label>
-        Gemini Model
-        <select id="aiModelSelect">
-          <option value="gemini-3.8-flash">Gemini 3.8 Flash (Recommended)</option>
-          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Fast)</option>
-          <option value="gemini-4-argon">Gemini 4 Argon</option>
-        </select>
-      </label>
+      <p class="ai-key-hint">Get your free Gemini API key from <strong>Google AI Studio</strong> at <a href="https://aistudio.google.com" target="_blank" rel="noopener" style="color:#0e4438;font-weight:700;">aistudio.google.com</a>.<br>Stored safely in your browser local storage.</p>
 
       <label>
         Spoken Language & Voice
@@ -424,95 +420,15 @@ export function mountAIAssistant(gridClient, roleKey = 'resident') {
   const micBtn       = panel.querySelector('#aiMicBtn');
   const settingsEl   = panel.querySelector('#aiSettings');
   const apiKeyInput  = panel.querySelector('#aiApiKeyInput');
-  const modelSelect  = panel.querySelector('#aiModelSelect');
-  const modelBadge   = panel.querySelector('#aiModelBadge');
   const langSelect   = panel.querySelector('#aiLangSelect');
   const autoSpeakChk = panel.querySelector('#aiAutoSpeakChk');
   const saveSetBtn   = panel.querySelector('#aiSaveSettingsBtn');
   const clearHistBtn = panel.querySelector('#aiClearHistoryBtn');
   const autoSpeakBtn = panel.querySelector('[data-action="autospeak"]');
 
-  /* ───── Formatting & Persistence Helpers ───── */
-  function saveHistory() {
-    try {
-      localStorage.setItem('lifesetu_ai_chat_history', JSON.stringify(chatHistory.slice(-40)));
-    } catch (_) {}
-  }
-
-  function formatMarkdown(raw) {
-    return raw
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/^###\s+(.+)$/gm, '<div style="font-weight:800;font-size:14.5px;margin-bottom:6px;color:#0e4438;">$1</div>')
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.+?)\*/g, '<em>$1</em>')
-      .replace(/`([^`]+)`/g, '<code style="background:#f3f5f1;padding:1px 5px;border-radius:4px;font-size:12px;">$1</code>')
-      .replace(/\n/g, '<br>');
-  }
-
-  function addMessage(role, text, opts = {}) {
-    const div = document.createElement('div');
-    div.className = `ai-msg ${role}${opts.emergency ? ' bot-emergency' : ''}`;
-    div.innerHTML = role === 'user' ? formatMarkdown(text) : formatMarkdown(text);
-
-    if (role === 'bot' && !opts.noActions) {
-      const actions = document.createElement('div');
-      actions.className = 'ai-msg-actions';
-
-      const speakChip = document.createElement('button');
-      speakChip.type = 'button';
-      speakChip.className = 'ai-action-chip ai-chip-speak';
-      speakChip.textContent = '🔊 Speak';
-      speakChip.addEventListener('click', () => speak(text));
-
-      const stopChip = document.createElement('button');
-      stopChip.type = 'button';
-      stopChip.className = 'ai-action-chip ai-chip-stop';
-      stopChip.textContent = '⏹ Stop';
-      stopChip.addEventListener('click', stopSpeaking);
-
-      const sosChip = document.createElement('button');
-      sosChip.type = 'button';
-      sosChip.className = 'ai-action-chip ai-chip-sos';
-      sosChip.textContent = '🚨 Trigger SOS';
-      sosChip.addEventListener('click', () => handleSend('Trigger Emergency SOS on LifeSetu'));
-
-      actions.append(speakChip, stopChip, sosChip);
-      div.appendChild(actions);
-    }
-
-    msgsEl.appendChild(div);
-    msgsEl.scrollTop = msgsEl.scrollHeight;
-
-    if ((role === 'user' || role === 'bot') && !opts.skipSave) {
-      chatHistory.push({ role, text, ts: Date.now() });
-      saveHistory();
-    }
-  }
-
-  function showTyping() {
-    const el = document.createElement('div');
-    el.className = 'ai-typing';
-    el.id = 'aiTypingIndicator';
-    el.innerHTML = `<span>LifeSetu AI is responding</span><span class="ai-typing-dots"><span></span><span></span><span></span></span>`;
-    msgsEl.appendChild(el);
-    msgsEl.scrollTop = msgsEl.scrollHeight;
-  }
-
-  function hideTyping() {
-    const el = msgsEl.querySelector('#aiTypingIndicator');
-    if (el) el.remove();
-  }
-
-  function syncIncidentState() {
-    const st = typeof gridClient?.getState === 'function' ? gridClient.getState() : {};
-    fab.classList.toggle('has-incident', Boolean(st.activeIncident));
-  }
-
   /* ───── System Prompt Builder ───── */
   function buildSystemPrompt() {
-    const st  = typeof gridClient?.getState === 'function' ? gridClient.getState() : {};
+    const st  = gridClient.getState();
     const inc = st.activeIncident;
     const p   = st.profile || {};
 
@@ -550,10 +466,10 @@ Patient Vault (Consented):
     prompt += `
 MANDATORY RESPONSE GUIDELINES:
 1. **CRITICAL FIRST-AID FIRST**: If the user describes a medical emergency (chest pain, breathing trouble, choking, bleeding, unconsciousness, stroke, burn, poison, seizure):
-  - Start with 1 concise calming sentence acknowledging the situation.
-  - Immediately provide 3 to 5 clear, numbered, actionable steps.
-  - Include a **"DO NOT"** warning (e.g. don't give water to unconscious person, don't walk on chest pain).
-  - If life-threatening, instruct them to call **112** (National Emergency Number in India) and recommend triggering LifeSetu SOS.
+   - Start with 1 concise calming sentence acknowledging the situation.
+   - Immediately provide 3 to 5 clear, numbered, actionable steps.
+   - Include a **"DO NOT"** warning (e.g. don't give water to unconscious person, don't walk on chest pain).
+   - If life-threatening, instruct them to call **112** (National Emergency Number in India) and recommend triggering LifeSetu SOS.
 2. **VOICE-OPTIMIZED**: The output will be spoken aloud to the user via Text-to-Speech while they handle the emergency. Keep language crisp, punchy, and under 120 words.
 3. **BILINGUAL**: Support English and Hindi (हिन्दी) or Hinglish. If the user asks in Hindi, reply in clear, reassuring Hindi.
 4. **VOICE COMMANDS**: If the user commands "trigger sos", "send alert", "call guard", or "emergency sos", confirm that SOS dispatch is being activated immediately.
@@ -567,6 +483,7 @@ MANDATORY RESPONSE GUIDELINES:
     if (!window.speechSynthesis) return;
     window.speechSynthesis.cancel();
 
+    // Clean up text for natural pronunciation
     const clean = text
       .replace(/\[\s*🚨\s*TRIGGER SOS.*?\]/gi, '')
       .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
@@ -581,7 +498,7 @@ MANDATORY RESPONSE GUIDELINES:
 
     const utter = new SpeechSynthesisUtterance(clean);
     utter.lang   = lang;
-    utter.rate   = 0.95;
+    utter.rate   = 0.95; // Slightly slower for emergency clarity
     utter.pitch  = 1.0;
     utter.volume = 1.0;
 
@@ -621,41 +538,34 @@ MANDATORY RESPONSE GUIDELINES:
       lower.includes('madad bhejo') ||
       lower.includes('sos bhejo')
     ) {
-      const st = typeof gridClient?.getState === 'function' ? gridClient.getState() : {};
-      if (!st.activeIncident && typeof gridClient?.triggerSos === 'function') {
+      const st = gridClient.getState();
+      if (!st.activeIncident) {
         await gridClient.triggerSos('Gemini AI Voice Command');
-        syncIncidentState();
         return `🚨 **Emergency SOS Dispatched to Grid!**\n\nI have triggered the Society Emergency SOS. The Guard Desk, Medical Responders, and your emergency contacts are being alerted with an alarm right now. Help is on the way!`;
-      } else if (st.activeIncident) {
+      } else {
         return `⚠️ **SOS Already Active!** Incident #${st.activeIncident.id} is already live on the grid. Medical responders and guards have been alerted.`;
       }
     }
 
-    // 2. If API Key is present, call Google Gemini API using x-goog-api-key header
+    // 2. If API Key is present, call Google Gemini API
     if (apiKey) {
       const contents = [];
       const recent = chatHistory.slice(-8);
       for (const m of recent) {
-        contents.push({
-          role: m.role === 'user' ? 'user' : 'model',
-          parts: [{ text: m.text }]
-        });
+        contents.push({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] });
       }
       contents.push({ role: 'user', parts: [{ text: userText }] });
 
       try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent`;
-        const res = await fetch(endpoint, {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             system_instruction: { parts: [{ text: buildSystemPrompt() }] },
             contents,
             generationConfig: {
-              temperature: 0.4,
+              temperature: 0.4, // Lower temperature for accurate emergency advice
               maxOutputTokens: 500,
               topP: 0.95
             }
@@ -670,11 +580,8 @@ MANDATORY RESPONSE GUIDELINES:
           const errData = await res.json().catch(() => ({}));
           console.warn('Gemini API HTTP Error:', res.status, errData);
           const errMsg = errData.error?.message || `HTTP ${res.status}`;
-          const errStatus = errData.error?.status || '';
-          const reason = errData.error?.details?.[0]?.reason || '';
-
-          if (res.status === 401 || res.status === 403 || res.status === 400 || errMsg.toLowerCase().includes('api key')) {
-            return `⚠️ **Gemini API Auth Error (${res.status}${reason ? ` - ${reason}` : errStatus ? ` - ${errStatus}` : ''}):** ${errMsg}\n\nCheck that the **Generative Language API** is enabled for this key's project, no HTTP referrer/IP restriction blocks this origin, and the key is active in Google AI Studio / Cloud Console, or update it under **⚙️ Settings**.`;
+          if (errMsg.toLowerCase().includes('api key') || res.status === 400 || res.status === 403) {
+            return `⚠️ **Gemini API Key Error:** ${errMsg}\n\n**Note:** Google Gemini API keys must start with \`AIzaSy...\`. The key you entered starts with \`${apiKey.slice(0, 5)}...\` which is invalid.\n\n👉 Tap the **⚙️ Gear icon** above and paste a valid key from [aistudio.google.com](https://aistudio.google.com).`;
           }
         }
       } catch (err) {
@@ -696,50 +603,13 @@ MANDATORY RESPONSE GUIDELINES:
 
     // 4. Default guidance if neither Gemini nor specific protocol matches
     if (!apiKey) {
-      return `⚙️ **Gemini API Key Required for General Questions**\n\nPlease tap the **⚙️ Gear icon** in the top-right of this panel and paste your Gemini API key from [aistudio.google.com](https://aistudio.google.com).\n\n*Emergency tip:* You can still ask me about **Chest Pain**, **Choking**, **CPR**, **Severe Bleeding**, **Burns**, **Stroke**, or tell me to **"Trigger SOS"** anytime!`;
+      return `⚙️ **Gemini API Key Required for General Questions**\n\nPlease tap the **⚙️ Gear icon** in the top-right of this panel and paste your free Gemini API key from [aistudio.google.com](https://aistudio.google.com).\n\n*Emergency tip:* You can still ask me about **Chest Pain**, **Choking**, **CPR**, **Severe Bleeding**, **Burns**, **Stroke**, or tell me to **"Trigger SOS"** anytime!`;
     }
 
     return `I heard your request. If this is a life-threatening emergency, please tap **"🚨 Trigger SOS"** below or dial **112** immediately. Could you describe the person's symptoms in more detail?`;
   }
 
-  /* ───── Send Message Pipeline ───── */
-  async function handleSend(overrideText) {
-    const text = (typeof overrideText === 'string' ? overrideText : inputEl.value).trim();
-    if (!text) return;
-
-    if (typeof overrideText !== 'string') {
-      inputEl.value = '';
-      sendBtn.disabled = true;
-    }
-
-    addMessage('user', text);
-    showTyping();
-    sendBtn.disabled = true;
-
-    const reply = await callGemini(text);
-    hideTyping();
-    sendBtn.disabled = !inputEl.value.trim();
-
-    const isEmergency = Boolean(findOfflineProtocol(text)) || reply.includes('🚨') || reply.toLowerCase().includes('112');
-    addMessage('bot', reply, { emergency: isEmergency });
-
-    if (autoSpeak) {
-      speak(reply);
-    }
-  }
-
   /* ───── STT Voice Recognition ───── */
-  function stopMicInput() {
-    listening = false;
-    micBtn.classList.remove('is-recording');
-    micBtn.title = 'Speak problem into microphone';
-    inputEl.placeholder = 'Speak or describe your emergency...';
-    if (recognition) {
-      try { recognition.stop(); } catch (_) {}
-      recognition = null;
-    }
-  }
-
   function startMicInput() {
     if (!SpeechRecognition) {
       addMessage('system', 'Speech recognition is not supported in this browser. Please type your emergency description.');
@@ -771,139 +641,286 @@ MANDATORY RESPONSE GUIDELINES:
         sendBtn.disabled = !inputEl.value.trim();
       };
 
-      rec.onerror = (ev) => {
-        console.warn('[Voice STT] Error:', ev.error);
-        const transcript = inputEl.value.trim();
-        stopMicInput();
-        if (transcript) {
-          handleSend(transcript);
-        } else if (ev.error === 'network') {
-          addMessage('system', 'Voice service had a network hiccup. You can type your emergency or tap a quick chip below.', { noActions: true });
-        }
+      rec.onend = () => {
+        listening = false;
+        micBtn.classList.remove('is-recording');
+        micBtn.title = 'Speak problem into microphone';
+        inputEl.placeholder = 'Speak or describe your emergency...';
+        recognition = null;
+
+        const spoken = inputEl.value.trim();
+        if (spoken) handleSend();
       };
 
-      rec.onend = () => {
-        const transcript = (finalText || inputEl.value).trim();
-        stopMicInput();
-        if (transcript) {
-          handleSend(transcript);
+      rec.onerror = (e) => {
+        console.warn('Voice recognition error:', e.error);
+        listening = false;
+        micBtn.classList.remove('is-recording');
+        recognition = null;
+        if (e.error === 'not-allowed') {
+          addMessage('system', 'Microphone permission denied. Please allow microphone access in your browser address bar.');
         }
       };
 
       rec.start();
     } catch (err) {
-      stopMicInput();
-      addMessage('system', 'Unable to start microphone. Please type your emergency description.');
+      console.warn('Speech recognition start failed:', err);
+      listening = false;
+      micBtn.classList.remove('is-recording');
     }
   }
 
-  /* ───── Settings & Event Listeners ───── */
-  function openSettings() {
-    apiKeyInput.value  = apiKey;
-    modelSelect.value  = modelId;
-    langSelect.value   = lang;
-    autoSpeakChk.checked = autoSpeak;
-    settingsEl.classList.remove('is-hidden');
+  function stopMicInput() {
+    listening = false;
+    if (recognition) {
+      try { recognition.stop(); } catch (_) {}
+      recognition = null;
+    }
+    micBtn.classList.remove('is-recording');
   }
 
-  function closeSettings() {
-    settingsEl.classList.add('is-hidden');
+  /* ───── Markdown & Actions Formatting ───── */
+  function formatMarkdown(text) {
+    return text
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/^### (.*$)/gim, '<div style="font-size:14px;font-weight:800;color:#0e4438;margin-bottom:6px;">$1</div>')
+      .replace(/^## (.*$)/gim, '<div style="font-size:15px;font-weight:800;color:#0e4438;margin-bottom:8px;">$1</div>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/`(.+?)`/g, '<code style="background:#eef1ec;padding:2px 5px;border-radius:4px;font-size:12px;">$1</code>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:#0e4438;font-weight:700;">$1</a>')
+      .replace(/\n\n/g, '<div style="height:8px;"></div>')
+      .replace(/\n/g, '<br>');
   }
 
-  function togglePanel(forceOpen) {
-    panelOpen = typeof forceOpen === 'boolean' ? forceOpen : !panelOpen;
+  function addMessage(role, text) {
+    const div = document.createElement('div');
+    if (role === 'system') {
+      div.className = 'ai-msg system';
+      div.innerHTML = formatMarkdown(text);
+    } else if (role === 'user') {
+      div.className = 'ai-msg user';
+      div.innerHTML = formatMarkdown(text);
+    } else {
+      const isEmergency = text.includes('🚨') || text.includes('CPR') || text.includes('Critical') || text.includes('Heart');
+      div.className = `ai-msg bot ${isEmergency ? 'ai-msg-bot-emergency' : ''}`;
+      div.innerHTML = formatMarkdown(text);
+
+      // Action buttons bar
+      const actions = document.createElement('div');
+      actions.className = 'ai-msg-actions';
+
+      // 1. Speak/Stop Voice Chip
+      const speakChip = document.createElement('button');
+      speakChip.type = 'button';
+      speakChip.className = 'ai-action-chip ai-chip-speak';
+      speakChip.innerHTML = '🔊 Read Aloud';
+      speakChip.onclick = () => speak(text);
+      actions.appendChild(speakChip);
+
+      const stopChip = document.createElement('button');
+      stopChip.type = 'button';
+      stopChip.className = 'ai-action-chip ai-chip-stop';
+      stopChip.innerHTML = '⏹ Stop Voice';
+      stopChip.onclick = () => stopSpeaking();
+      actions.appendChild(stopChip);
+
+      // 2. SOS Trigger Chip (if not already active)
+      const st = gridClient.getState();
+      if (!st.activeIncident) {
+        const sosChip = document.createElement('button');
+        sosChip.type = 'button';
+        sosChip.className = 'ai-action-chip ai-chip-sos';
+        sosChip.innerHTML = '🚨 Trigger LifeSetu SOS';
+        sosChip.onclick = () => {
+          gridClient.triggerSos('Gemini AI Assistant Recommendation');
+          sosChip.disabled = true;
+          sosChip.innerHTML = '✓ SOS Triggered';
+        };
+        actions.appendChild(sosChip);
+      }
+
+      div.appendChild(actions);
+    }
+    msgsEl.appendChild(div);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+    return div;
+  }
+
+  function addTypingIndicator() {
+    const div = document.createElement('div');
+    div.className = 'ai-typing';
+    div.id = 'aiTyping';
+    div.innerHTML = `
+      <div class="ai-typing-dots"><span></span><span></span><span></span></div>
+      <span>Gemini AI is analyzing emergency response…</span>
+    `;
+    msgsEl.appendChild(div);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+    return div;
+  }
+
+  function removeTypingIndicator() {
+    const el = panel.querySelector('#aiTyping');
+    if (el) el.remove();
+  }
+
+  /* ───── Send Handler ───── */
+  let sending = false;
+  async function handleSend(customText = null) {
+    const text = (customText || inputEl.value).trim();
+    if (!text || sending) return;
+
+    sending = true;
+    inputEl.value = '';
+    sendBtn.disabled = true;
+
+    const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    addMessage('user', text);
+    chatHistory.push({ role: 'Resident / User', text, time: timeNow });
+    try { localStorage.setItem('lifesetu_ai_chat_history', JSON.stringify(chatHistory)); } catch (_) {}
+
+    addTypingIndicator();
+
+    const reply = await callGemini(text);
+
+    removeTypingIndicator();
+    const replyTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    addMessage('assistant', reply);
+    chatHistory.push({ role: 'Gemini AI Assistant', text: reply, time: replyTime });
+    try { localStorage.setItem('lifesetu_ai_chat_history', JSON.stringify(chatHistory)); } catch (_) {}
+
+    if (autoSpeak) {
+      speak(reply);
+    }
+
+    sending = false;
+  }
+
+  /* ───── External/In-Page Assistant Hook ───── */
+  // Allows pages (e.g. resident.html) to call Gemini AI voice assistance directly from on-page buttons!
+  window.lifesetuAI = {
+    openPanel: () => {
+      panelOpen = true;
+      panel.classList.remove('is-hidden');
+      inputEl.focus();
+    },
+    askProblem: (problemText) => {
+      panelOpen = true;
+      panel.classList.remove('is-hidden');
+      handleSend(problemText);
+    },
+    startVoicePrompt: () => {
+      panelOpen = true;
+      panel.classList.remove('is-hidden');
+      startMicInput();
+    },
+    speakText: (text) => speak(text),
+    stopSpeaking: () => stopSpeaking(),
+    printPDF: () => gridClient.printIncidentReport()
+  };
+
+  /* ───── Event Listeners ───── */
+  fab.addEventListener('click', () => {
+    panelOpen = !panelOpen;
     panel.classList.toggle('is-hidden', !panelOpen);
-    if (!panelOpen) {
+    if (panelOpen) {
+      inputEl.focus();
+      if (msgsEl.children.length === 0) {
+        const st = gridClient.getState();
+        const inc = st.activeIncident;
+        const welcome = inc
+          ? `🚨 **Active Incident #${inc.id}** at ${inc.tower}, Flat ${inc.flat}!\n\nI am listening. Speak or type your question or emergency problem. I will assist you with voice and step-by-step guidance while help is en route.`
+          : `Hello! I am your **LifeSetu Gemini AI Emergency Assistant**.\n\n🎙️ **Tap the microphone** or type to tell me your emergency problem.\n• *Examples:* "Father having sudden chest pain", "Choking emergency", "Baby fell down and bleeding".\n• You can also say **"Trigger SOS"** to alert your society responders.\n\nHow can I help you right now?`;
+        addMessage('assistant', welcome);
+        if (autoSpeak) speak(welcome);
+      }
+    } else {
       stopSpeaking();
       stopMicInput();
-    } else {
-      syncIncidentState();
-      inputEl.focus();
     }
-  }
+  });
 
-  fab.addEventListener('click', () => togglePanel());
-
-  panel.addEventListener('click', (e) => {
-    const actionBtn = e.target.closest('[data-action]');
-    if (actionBtn) {
-      const act = actionBtn.dataset.action;
-      if (act === 'close') togglePanel(false);
-      else if (act === 'settings') openSettings();
-      else if (act === 'close-settings') closeSettings();
-      else if (act === 'autospeak') {
+  // Header Actions
+  panel.querySelectorAll('[data-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.action;
+      if (act === 'close') {
+        panelOpen = false;
+        panel.classList.add('is-hidden');
+        stopSpeaking();
+        stopMicInput();
+      }
+      if (act === 'print-pdf') {
+        gridClient.printIncidentReport();
+      }
+      if (act === 'settings') {
+        apiKeyInput.value    = apiKey;
+        langSelect.value     = lang;
+        autoSpeakChk.checked = autoSpeak;
+        settingsEl.classList.remove('is-hidden');
+      }
+      if (act === 'close-settings') {
+        settingsEl.classList.add('is-hidden');
+      }
+      if (act === 'autospeak') {
         autoSpeak = !autoSpeak;
         localStorage.setItem('lifesetu_ai_autospeak', String(autoSpeak));
-        autoSpeakBtn.style.opacity = autoSpeak ? '1' : '0.45';
-        if (!autoSpeak) stopSpeaking();
-        addMessage('system', `Auto-speak ${autoSpeak ? 'enabled' : 'muted'}.`);
-      } else if (act === 'print-pdf') {
-        window.print();
+        btn.style.opacity = autoSpeak ? '1' : '0.4';
+        gridClient.toast(autoSpeak ? 'Auto-Speak ON' : 'Auto-Speak OFF', autoSpeak ? 'AI will read emergency guidance aloud.' : 'AI responses will be text only.', 'info');
       }
-      return;
-    }
+    });
+  });
 
-    const chip = e.target.closest('.ai-qchip');
-    if (chip?.dataset.q) {
-      togglePanel(true);
+  autoSpeakBtn.style.opacity = autoSpeak ? '1' : '0.4';
+
+  // Save Settings
+  saveSetBtn.addEventListener('click', () => {
+    apiKey = apiKeyInput.value.trim();
+    localStorage.setItem('lifesetu_gemini_api_key', apiKey);
+    lang = langSelect.value;
+    localStorage.setItem('lifesetu_ai_lang', lang);
+    autoSpeak = autoSpeakChk.checked;
+    localStorage.setItem('lifesetu_ai_autospeak', String(autoSpeak));
+    autoSpeakBtn.style.opacity = autoSpeak ? '1' : '0.4';
+    settingsEl.classList.add('is-hidden');
+    gridClient.toast('AI Configured', apiKey ? 'Gemini 2.0 connection active.' : 'Offline first-aid mode active.', 'success');
+  });
+
+  // Clear History
+  clearHistBtn.addEventListener('click', () => {
+    chatHistory = [];
+    try { localStorage.removeItem('lifesetu_ai_chat_history'); } catch (_) {}
+    msgsEl.innerHTML = '';
+    settingsEl.classList.add('is-hidden');
+    addMessage('system', 'Conversation history cleared.');
+    stopSpeaking();
+  });
+
+  // Quick chips
+  panel.querySelectorAll('.ai-qchip').forEach(chip => {
+    chip.addEventListener('click', () => {
       handleSend(chip.dataset.q);
-    }
-  });
-
-  inputEl.addEventListener('input', () => {
-    sendBtn.disabled = !inputEl.value.trim();
-  });
-
-  inputEl.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      handleSend();
-    }
+    });
   });
 
   sendBtn.addEventListener('click', () => handleSend());
+  inputEl.addEventListener('input', () => { sendBtn.disabled = !inputEl.value.trim(); });
+  inputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
+  });
+
   micBtn.addEventListener('click', startMicInput);
 
-  saveSetBtn.addEventListener('click', () => {
-    apiKey    = apiKeyInput.value.trim();
-    modelId   = modelSelect.value || 'gemini-3.8-flash';
-    lang      = langSelect.value || 'en-IN';
-    autoSpeak = autoSpeakChk.checked;
-
-    if (apiKey) localStorage.setItem('lifesetu_gemini_api_key', apiKey);
-    else localStorage.removeItem('lifesetu_gemini_api_key');
-
-    localStorage.setItem('lifesetu_gemini_model', modelId);
-    localStorage.setItem('lifesetu_ai_lang', lang);
-    localStorage.setItem('lifesetu_ai_autospeak', String(autoSpeak));
-
-    modelBadge.textContent = modelId;
-    autoSpeakBtn.style.opacity = autoSpeak ? '1' : '0.45';
-    closeSettings();
-    addMessage('system', `Settings saved (${modelId}, ${lang}).`);
+  // Active Incident reactivity on FAB
+  gridClient.onStateChange(() => {
+    const inc = gridClient.getState().activeIncident;
+    fab.classList.toggle('has-incident', Boolean(inc));
   });
 
-  clearHistBtn.addEventListener('click', () => {
-    chatHistory = [];
-    localStorage.removeItem('lifesetu_ai_chat_history');
-    msgsEl.innerHTML = '';
-    closeSettings();
-    addMessage('system', 'Conversation history cleared.');
-  });
-
-  /* ───── Initial Render ───── */
-  autoSpeakBtn.style.opacity = autoSpeak ? '1' : '0.45';
-  syncIncidentState();
-
-  if (chatHistory.length > 0) {
-    for (const m of chatHistory.slice(-20)) {
-      addMessage(m.role, m.text, { skipSave: true });
-    }
-  } else {
-    addMessage(
-      'bot',
-      '👋 **LifeSetu Emergency AI ready.** Describe a medical emergency, tap a quick protocol below, or say **"Trigger SOS"** to alert responders.',
-      { skipSave: true }
-    );
-  }
+  return {
+    ask: (q) => handleSend(q),
+    speak: (t) => speak(t),
+    stop: () => stopSpeaking()
+  };
 }
